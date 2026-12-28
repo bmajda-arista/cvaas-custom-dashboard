@@ -1,0 +1,58 @@
+type: DASHBOARD
+name: Transceiver Dashboard
+description: ""
+layoutType: Grid
+widgets:
+- id: c6abbb89-d111-447b-ae52-54cedfdb2e0c
+  name: Transceiver Table
+  position:
+    xpos: 0
+    ypos: 0
+  dimensions:
+    width: 19
+    height: 10
+  type: aql-query-widget
+  inputs:
+    expression:
+      file: 35c1bc74-a92a-4aec-b06a-ec5665666173.aql
+    graphConfig:
+      columns:
+        Vendor: {}
+      defaultSort:
+        key: Vendor
+    visualization: table
+  location: main
+  styles:
+    backgroundColor: ""
+    hideTitle: false
+    hideHorizontalBar: false
+    titleSize: 14
+  parent: ""
+- id: 922e5de8-e688-4645-8e34-a23125e85e6c
+  name: Transceiver Graph
+  position:
+    xpos: 1
+    ypos: 10
+  dimensions:
+    width: 10
+    height: 12
+  type: multi-metric-widget
+  inputs:
+    components: []
+    metricFilters: []
+    metricKeys:
+    - INTERFACE_XCVR_TYPE
+    metricSelections:
+    - key: INTERFACE_XCVR_TYPE
+      type: 0
+    metricSource: interfaces
+    selectedCustomTags: []
+    tags: status:active
+    visualization: donutGraph
+    visualizationConfig:
+      graphs:
+        INTERFACE_XCVR_TYPE:
+          showLabel: true
+  location: main
+  styles: null
+  parent: ""

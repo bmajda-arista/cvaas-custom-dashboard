@@ -1,0 +1,27 @@
+let data = `*:/Sysdb/hardware/archer/xcvr/status/all/*`
+let res = newDict()
+
+for device, intfs in data {
+    for intf, xcvr in intfs {
+        let x = merge(xcvr)
+        if dictHasKey(x, "vendorInfo") && type(x["vendorInfo"]) == dict {
+            let v = x["vendorInfo"]
+            let pn = dictHasKey(v, "vendorPn") ? str(v["vendorPn"]) : ""
+            let vendor = dictHasKey(v, "vendorName") ? str(v["vendorName"]) : ""
+
+            if pn != "" || vendor != "" {
+                let key = pn + "|" + vendor
+                if dictHasKey(res, key) {
+                    res[key]["Quantity"] = res[key]["Quantity"] + 1
+                } else {
+                    let row = newDict()
+                    row["PN"] = pn
+                    row["Vendor"] = vendor
+                    row["Quantity"] = 1
+                    res[key] = row
+                }
+            }
+        }
+    }
+}
+res
